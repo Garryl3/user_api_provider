@@ -1,11 +1,13 @@
 import 'package:json_annotation/json_annotation.dart';
+
 part 'user.g.dart';
 
 /// Model data untuk user.
 ///
 /// Class ini menggunakan json_serializable untuk generate
 /// method fromJson dan toJson secara otomatis.
-@JsonSerializable()
+/// Latihan 4: ditambah field [address] (beserta [Geo]) untuk halaman detail.
+@JsonSerializable(explicitToJson: true)
 class User {
   final int id;
   final String name;
@@ -13,7 +15,9 @@ class User {
   final String email;
   final String phone;
   final String website;
+  final Address address;
   final Company company;
+
   User({
     required this.id,
     required this.name,
@@ -21,6 +25,7 @@ class User {
     required this.email,
     required this.phone,
     required this.website,
+    required this.address,
     required this.company,
   });
 
@@ -34,14 +39,60 @@ class User {
   String get initial => name.isNotEmpty ? name[0].toUpperCase() : '?';
 }
 
+/// Model untuk alamat user.
+@JsonSerializable(explicitToJson: true)
+class Address {
+  final String street;
+  final String suite;
+  final String city;
+  final String zipcode;
+  final Geo geo;
+
+  Address({
+    required this.street,
+    required this.suite,
+    required this.city,
+    required this.zipcode,
+    required this.geo,
+  });
+
+  factory Address.fromJson(Map<String, dynamic> json) =>
+      _$AddressFromJson(json);
+
+  Map<String, dynamic> toJson() => _$AddressToJson(this);
+}
+
+/// Model untuk koordinat geografis (lat/lng bertipe String pada API).
+@JsonSerializable()
+class Geo {
+  final String lat;
+  final String lng;
+
+  Geo({
+    required this.lat,
+    required this.lng,
+  });
+
+  factory Geo.fromJson(Map<String, dynamic> json) => _$GeoFromJson(json);
+
+  Map<String, dynamic> toJson() => _$GeoToJson(this);
+}
+
 /// Model untuk company.
 @JsonSerializable()
 class Company {
   final String name;
   final String catchPhrase;
   final String bs;
-  Company({required this.name, required this.catchPhrase, required this.bs});
+
+  Company({
+    required this.name,
+    required this.catchPhrase,
+    required this.bs,
+  });
+
   factory Company.fromJson(Map<String, dynamic> json) =>
       _$CompanyFromJson(json);
+
   Map<String, dynamic> toJson() => _$CompanyToJson(this);
 }
